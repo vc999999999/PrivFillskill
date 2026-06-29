@@ -23,7 +23,9 @@ def _build_engine():
         from rapidocr_openvino import RapidOCR
     except ImportError as exc:  # pragma: no cover - 取决于运行环境
         raise RuntimeError(
-            "未安装 OCR 后端,请先执行:pip install rapidocr-openvino openvino"
+            "未安装 OCR 后端,无法识别图片材料。"
+            "请执行:pip install rapidocr-openvino openvino;"
+            "或改用文本类材料(txt/pdf/docx/xlsx)继续,文本链路无需 OCR 后端。"
         ) from exc
 
     # 尝试把 OpenVINO 设备透传给 det/cls/rec 三段模型。

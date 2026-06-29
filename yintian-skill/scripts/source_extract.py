@@ -140,7 +140,13 @@ def extract_text(file_path: str, max_chars: int = 40000) -> dict[str, Any]:
 
 
 def extract_files(file_paths: list[str], max_chars_per_file: int = 40000) -> dict[str, Any]:
-    files = [extract_text(p, max_chars=max_chars_per_file) for p in file_paths]
+    # 单个文件失败不拖垮整批:文本材料照常处理,失败项(如缺 OCR 后端的图片)记为 error。
+    files: list[dict[str, Any]] = []
+    for p in file_paths:
+        try:
+            files.append(extract_text(p, max_chars=max_chars_per_file))
+        except Exception as exc:
+            files.append({"path": p, "kind": "error", "chars": 0, "text": "", "error": str(exc)})
     return {
         "count": len(files),
         "files": files,

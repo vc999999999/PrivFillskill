@@ -5,7 +5,7 @@
       "args": ["scripts/mcp_server.py"],
       "cwd": "/绝对路径/yintian-skill",
       "env": {
-        "YINTIAN_OCR_DEVICE": "NPU",
+        "YINTIAN_OCR_DEVICE": "AUTO",
         "YINTIAN_VAULT_DIR": "/你的/私密素材目录"
       }
     }
