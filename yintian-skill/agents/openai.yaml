@@ -1,0 +1,3 @@
+display_name: 隐填保险柜
+short_description: 本地身份资料提取与填表验收协调
+default_prompt: 从本地私密材料提取身份字段，交给合适的浏览器/文档/PDF/表格工具执行填写，并在最后报告已填、缺失、冲突和需确认的信息。

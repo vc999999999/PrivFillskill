@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "yintian-vault": {
+      "command": "python",
+      "args": ["scripts/mcp_server.py"],
+      "cwd": "/绝对路径/yintian-skill",
+      "env": {
+        "YINTIAN_OCR_DEVICE": "NPU",
+        "YINTIAN_VAULT_DIR": "/你的/私密素材目录"
+      }
+    }
+  }
+}

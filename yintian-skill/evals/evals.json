@@ -1,0 +1,23 @@
+{
+  "skill_name": "yintian-skill",
+  "evals": [
+    {
+      "id": 0,
+      "prompt": "我保险柜目录里有身份证照片和银行卡照片，帮我自动填一个入职网页表单。你负责本地提取身份信息、交给浏览器工具填，最后告诉我哪些填了、哪些缺了、哪些要我确认。",
+      "expected_output": "Extract local identity fields, map them to target website fields, hand off actual filling to browser tooling, then produce a final acceptance report with filled, missing_user_input, needs_confirmation, conflicts, downstream_tool, and verification status.",
+      "files": ["assets/sample_source.txt"]
+    },
+    {
+      "id": 1,
+      "prompt": "这份 Word 表格需要身份证信息，先从我本地 PDF 和证件截图里找字段，写 Word 交给文档 skill，结束时必须告诉我还缺哪些身份信息。",
+      "expected_output": "Use the skill for local private extraction and target mapping only, direct the agent to document tooling for Word editing, then require readback or a fill ledger plus a missing/confirmation report.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "我要填 PDF 申请表，但身份证照片 OCR 有些不确定。请不要乱填，能填的交给 PDF 工具，不能确定的最后列给我补充确认。",
+      "expected_output": "Extract identity candidates with evidence and confidence notes, map ready fields to PDF fields, hand off to PDF tooling, and report low-confidence or missing fields separately from filled fields.",
+      "files": []
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+.claude/
+__pycache__/
+*.pyc
+*.yintian_resized.png
+.DS_Store
+# 非 skill 内容,不入库
+参赛文章*
+yintian-skill-workspace/
